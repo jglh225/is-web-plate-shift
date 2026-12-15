@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plate Shift | Interactive barbell calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf0f2;color:#142233;font:17px/1.4 'Helvetica Neue',Arial,sans-serif}main,header,footer{width:min(1080px,93%);margin:auto}header,footer,.row,.actions,.rack,.stats,.controls,.title,.weights{display:flex;align-items:center;gap:14px}header,footer,.title,.row,.stats{justify-content:space-between}header,footer{padding:20px 0;font-size:16px}header{border-bottom:1px solid #bdc5cd}a{color:inherit;text-underline-offset:4px}a:hover{color:#164dc4}.title{margin:24px 0 16px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.065em}h1 i{font-family:Georgia,serif;font-weight:400;color:#164dc4}h2{font-size:21px;letter-spacing:-.04em}button,input{font:inherit;border:1px solid #9daaba;background:white;color:inherit;border-radius:6px;padding:9px 14px;min-height:43px}button{font-weight:600;cursor:pointer}button:hover:not(:disabled){border-color:#164dc4;color:#164dc4}button:disabled{opacity:.47;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ed8b2a;outline-offset:4px}.controls{gap:6px}.controls button[aria-pressed=true],.primary{background:#164dc4;color:white;border-color:#164dc4}.primary:hover:not(:disabled),.controls button[aria-pressed=true]:hover:not(:disabled){background:#0f388e;color:white}.platform{background:radial-gradient(ellipse at 50% 95%,#2c4761,#111e31 73%);border-radius:14px 14px 0 0;color:#fff;overflow:hidden}.stats{padding:22px 28px 0}.stats div:last-child{text-align:right}.stats strong{display:block;letter-spacing:-.055em;font-size:clamp(34px,5vw,60px);line-height:1.1;font-variant-numeric:tabular-nums}.stats span,.hint{color:#c4d6ea;font-size:15px}.stats strong small{font-size:20px;letter-spacing:0}.stats #side{max-width:46%;font-size:19px;letter-spacing:0}#bar{position:relative;min-height:145px;display:grid;align-items:center;padding:0 12px;transition:background .2s}#bar.over{background:#245e6d;box-shadow:inset 0 0 0 3px #8cf9bf}#bar svg{width:100%;height:auto;display:block;max-height:208px}.hint{text-align:center;padding:6px 16px 20px;min-height:47px}.rackbox,.next{background:#fff;padding:22px 28px}.rackbox{border-radius:0 0 14px 14px}.row{flex-wrap:wrap}.actions{gap:7px;flex-wrap:wrap}.actions button{font-size:15px;padding:6px 12px}.rack{justify-content:space-evenly;align-items:end;padding:20px 0;gap:10px;border-bottom:1px solid #dce1e7}.rack.over{background:#d9ebff;border-radius:8px}.disk,.onbar{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}.disk{width:clamp(42px,9.6vw,96px);height:auto;aspect-ratio:1;min-height:0;border:0;padding:0;background:transparent;display:grid;place-items:center}.disk svg{overflow:visible;display:block;width:100%;pointer-events:none}.disk:hover{transform:translateY(-4px)}.ghost{width:83px;position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-55%);opacity:.93;filter:drop-shadow(0 7px 9px #0005)}.weights{flex-wrap:wrap;padding-top:16px;gap:8px}.weights button{border-radius:20px;font-size:15px;padding:6px 13px;min-height:38px}.weights small,.rackbox p,.next p,footer{color:#485a70}.next{margin-top:16px;border-radius:14px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px}.next label{display:block;font-size:16px;font-weight:600;margin-bottom:6px}.next input{width:98px}.next .controls{flex-wrap:wrap}.next p{font-size:16px;margin-top:4px}.helper{font-size:15px;padding-top:6px}#advice{font-size:20px;letter-spacing:-.025em}.clear{font:inherit}.muted{font-size:15px;color:#485a70}.onbar:hover{filter:brightness(1.28)}footer{gap:20px;font-size:15px}
+@media(max-width:650px){header,footer{font-size:14px}.stats,.rackbox,.next{padding:16px}.stats{padding-bottom:0}.next{grid-template-columns:1fr;gap:15px}.title{margin-top:17px}.actions button{font-size:14px;padding:6px 9px}.rack{gap:5px;padding:17px 0}.disk{width:min(13vw,70px)}.row{gap:10px}.hint{font-size:14px;padding-bottom:15px}#bar{min-height:110px;padding:0}.stats #side{font-size:16px}.weights{gap:6px}.controls button{padding:8px 12px}.next input{width:88px}h2{font-size:19px}.stats span{font-size:14px}footer{flex-wrap:wrap}.weights small{width:100%}}
+</style>
+</head>
+<body>
+<header><strong>ReclaimingPrime</strong><a href="scratch.html">Training notes</a><a href="index.html">Jayden Hale</a></header>
+<main>
+<div class="title"><h1>Plate <i>Shift</i></h1><div class="controls" role="group" aria-label="Unit and bar"><button id="lb" aria-pressed="true">lb</button><button id="kg" aria-pressed="false">kg</button></div></div>
+<section class="platform" aria-label="Loaded barbell">
+<div class="stats"><div><span>On the bar</span><strong id="total" aria-live="polite"></strong></div><div><span id="base"></span><strong id="side"></strong></div></div>
+<div id="bar"></div><p id="hint" class="hint" role="status">Drag a plate onto the bar or tap it. Each move loads both sides.</p>
+</section>
+<section class="rackbox">
+<div class="row"><h2>Plate rack</h2><div class="actions"><button id="undo">Undo</button><button id="strip">Clear bar</button></div></div>
+<p class="helper">Drag a loaded plate back here to remove its pair.</p>
+<div class="rack" id="rack"></div>
+<div class="weights" id="weights"></div>
+</section>
+<section class="next" aria-label="Next set">
+<div><label for="goal" id="label">Next set (lb)</label><div class="controls"><input type="number" inputmode="decimal" id="goal" value="185" step="5" min="45" max="765"><button id="apply" class="primary">Load target</button><button id="save">Log set</button></div></div>
+<div aria-live="polite"><strong id="advice"></strong><p id="swap"></p></div>
+</section>
+<section class="next" id="history" hidden style="display:none"><h2>Sets this session</h2><div class="weights" id="sets" style="padding:0"></div></section>
+</main>
+<footer><span>One pair per move. Eight pairs fit on the bar. Collars excluded.</span><a href="scratch.html#math">How it works</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const units={lb:{bar:45,plates:[45,35,25,10,5,2.5],goal:185},kg:{bar:20,plates:[25,20,15,10,5,2.5,1.25],goal:80}};
+const palette=['#bd3544','#145ad2','#e5ac1f','#107b61','#586176','#8138ad','#10768a'];
+let unit='lb', stack=[45], undo=[], sets=[], plan=null, gesture=null;
+const config=()=>units[unit];
+const total=()=>config().bar+2*stack.reduce((sum,p)=>sum+p,0);
+function plate(p){
+ const i=config().plates.indexOf(p), c=palette[i], ink=i===2?'#1b2635':'white';
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="47" fill="#0e192b"/><circle cx="50" cy="49" r="47" fill="'+c+'"/><circle cx="50" cy="49" r="41" stroke="#fff" stroke-opacity=".34" stroke-width="2" fill="none"/><path d="M16 36A36 36 0 0 1 84 36" stroke="#fff" stroke-opacity=".38" stroke-width="3" fill="none"/><text x="50" y="51" font-family="Arial,sans-serif" text-anchor="middle" font-size="'+(p===1.25?26:32)+'" font-weight="bold" fill="'+ink+'">'+p+'</text><circle cx="50" cy="68" r="10" fill="#c5cfd8"/><circle cx="50" cy="68" r="6.5" fill="#102033"/></svg>';
+}
+function barSVG(){
+ let out='<svg viewBox="0 0 1000 210" role="img" aria-label="Barbell with '+(stack.join(', ')||'no')+' plates per side"><defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#818c9a"/><stop offset=".29" stop-color="#f6ffff"/><stop offset=".63" stop-color="#96a3b8"/><stop offset="1" stop-color="#394252"/></linearGradient><pattern id="knurl" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M0 5L5 0" stroke="#142233" opacity=".3"/></pattern></defs><rect x="75" y="98" width="850" height="14" rx="4" fill="url(#steel)"/><path d="M320 98h135v14H320ZM545 98h135v14H545Z" fill="url(#knurl)"/>';
+ for(const sign of [-1,1]){
+ out+='<g transform="translate(500 105) scale('+sign+' 1)"><rect x="206" y="-15" width="270" height="30" rx="4" fill="url(#steel)"/><rect x="192" y="-26" width="16" height="52" rx="3" fill="url(#steel)"/><rect x="472" y="-12" width="5" height="24" fill="#c6d2df"/>';
+ stack.forEach((p,j)=>{
+ const i=config().plates.indexOf(p),h=190-19*i,x=212+j*32;
+ out+='<g class="onbar" data-pos="'+j+'" transform="translate('+x+' '+(-h/2)+')"><rect width="30" height="'+h+'" rx="6" fill="'+palette[i]+'" stroke="#0c1727" stroke-width="2"/><rect x="3" y="4" width="6" height="'+(h-8)+'" rx="3" fill="white" opacity=".21"/><rect x="24" y="3" width="4" height="'+(h-6)+'" rx="2" fill="black" opacity=".22"/><text transform="translate(15 '+(h/2)+') scale('+sign+' 1) rotate(-90)" y="6" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="17" fill="'+(i===2?'#142233':'#fff')+'">'+p+'</text></g>';
+ });
+ out+='</g>';
+ }
+ return out+'</svg>';
+}
+// Prefer the smallest number of pair swaps. Break ties by keeping the inner plates.
+function solve(target, u, from){
+ const {bar,plates}=units[u], need=Math.round((target-bar)*2);
+ const counts=plates.map(p=>from.filter(x=>x===p).length);
+ let best=null,bestScore=Infinity;
+ function search(i,left,next,overlap){
+   if(!left){
+     const keep=from.filter(p=>{const k=next.indexOf(p);if(k<0)return false;next.splice(k,1);return true});
+     const result=keep.concat(next);
+     let prefix=0;while(prefix<from.length && from[prefix]===result[prefix])prefix++;
+     const score=(from.length+result.length-2*overlap)*1000+(from.length-prefix)*10+result.length;
+     if(score<bestScore){bestScore=score;best=result}
+     return;
+   }
+   if(i===plates.length || next.length===8 || left>4*plates[i]*(8-next.length))return;
+   const p=plates[i];
+   for(let n=Math.min(8-next.length,Math.floor(left/(p*4)));n>=0;n--)
+    search(i+1,left-4*p*n,next.concat(Array(n).fill(p)),overlap+Math.min(n,counts[i]));
+ }
+ search(0,need,[],0);return best;
+}
+function diff(a,b){let rest=b.slice();return a.filter(p=>{const k=rest.indexOf(p);if(k<0)return true;rest.splice(k,1);return false})}
+function describe(arr){return [...new Set(arr)].map(p=>{let n=arr.filter(x=>x===p).length;return (n>1?n+' × ':'')+p}).join(' + ')}
+function guide(){
+ const goal=$('goal').valueAsNumber, {bar,plates}=config(),step=plates[plates.length-1]*2, max=bar+16*plates[0];
+ let title='Check your target',note='Enter a total from '+bar+' to '+max+' '+unit+'.';
+ plan=null;
+ if(Number.isFinite(goal)&&goal>=bar&&goal<=max){
+   if((goal-bar)%step!==0)note='Choose a total in '+step+' '+unit+' steps, such as '+(bar+step*Math.round((goal-bar)/step))+'.';
+   else{
+     plan=solve(goal,unit,stack);
+     if(plan){
+      const drop=diff(stack,plan), add=diff(plan,stack);
+      title=(goal===total()?'Target reached':(goal>total()?'+':'−')+Math.abs(goal-total())+' '+unit+' total');
+      note=[drop.length?'Remove '+describe(drop)+' '+unit:'',add.length?'Add '+describe(add)+' '+unit:''].filter(Boolean).join('. ');
+      note=note?'Per side · '+note+'.':'You have '+goal+' '+unit+' on the bar. Log this set or choose a new goal.';
+     }else note='That combination needs more than eight pairs. Choose another target.';
+   }
+ }
+ $('advice').textContent=title;$('swap').textContent=note;$('apply').disabled=!plan||goal===total();
+}
+function render(message){
+ const {bar,plates}=config();
+ $('total').innerHTML=total()+' <small>'+unit+'</small>';
+ $('side').textContent=(total()-bar)/2+' '+unit+' per side';$('base').textContent=bar+' '+unit+' bar';
+ $('bar').innerHTML=barSVG();$('undo').disabled=!undo.length;$('strip').disabled=!stack.length;
+ $('weights').innerHTML='<small>'+(stack.length?'Per side · tap to remove':'Empty bar · choose a plate above')+'</small>'+stack.map((p,i)=>'<button data-index="'+i+'" aria-label="Remove pair of '+p+' '+unit+' plates">'+p+' ×</button>').join('');
+ if(message)$('hint').textContent=message;
+ guide();
+}
+function rack(){
+ $('rack').innerHTML=config().plates.map(p=>'<button class="disk" data-p="'+p+'" aria-label="Add pair of '+p+' '+unit+' plates">'+plate(p)+'</button>').join('');
+}
+function change(a,msg){undo.push([...stack]);if(undo.length>80)undo.shift();stack=a;render(msg)}
+function add(p){if(stack.length===8){$('hint').textContent='Bar full. Remove a pair first.';return}change(stack.concat(p),'Added '+p+' '+unit+' to each side.')}
+function remove(i){change(stack.filter((_,j)=>j!==i),'Removed '+stack[i]+' '+unit+' from each side.')}
+function switchUnit(u){
+ if(u===unit)return;
+ unit=u;stack=[];undo=[];const {bar,goal,plates}=config();
+ Object.keys(units).forEach(k=>$(k).setAttribute('aria-pressed',k===unit));
+ $('label').textContent='Next set ('+unit+')';Object.assign($('goal'),{min:bar,max:bar+16*plates[0],step:plates.at(-1)*2,value:goal});
+ rack();render('Switched to a '+bar+' '+unit+' bar. Previous sets stay in the log.');
+}
+function inBox(el,e){const b=el.getBoundingClientRect();return e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom}
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest('.disk,.onbar');if(!el||e.button!==0||gesture)return;
+ const adding=el.classList.contains('disk'),index=Number(el.dataset.pos);
+ gesture={id:e.pointerId,el,x:e.clientX,y:e.clientY,adding,index,p:adding?Number(el.dataset.p):stack[index],zone:adding?$('bar'):$('rack'),ghost:null};
+ el.setPointerCapture(e.pointerId);
+});
+document.addEventListener('pointermove',e=>{
+ const g=gesture;if(!g||g.id!==e.pointerId)return;
+ if(!g.ghost&&Math.hypot(e.clientX-g.x,e.clientY-g.y)<6)return;
+ if(!g.ghost){g.ghost=document.createElement('div');g.ghost.className='ghost';g.ghost.innerHTML=plate(g.p);document.body.append(g.ghost)}
+ g.ghost.style.left=e.clientX+'px';g.ghost.style.top=e.clientY+'px';g.zone.classList.toggle('over',inBox(g.zone,e));
+});
+function finish(e){
+ const g=gesture;if(!g||g.id!==e.pointerId)return;gesture=null;g.zone.classList.remove('over');g.ghost?.remove();
+ if(e.type!=='pointerup')return;
+ if(g.ghost?!inBox(g.zone,e):!inBox(g.el,e))return;
+ if(g.adding)add(g.p);else remove(g.index);
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>document.addEventListener(t,finish));
+$('rack').onclick=e=>{const el=e.target.closest('.disk');if(el&&e.detail===0)add(Number(el.dataset.p))};
+$('weights').onclick=e=>{if(e.target.matches('button'))remove(Number(e.target.dataset.index))};
+$('undo').onclick=()=>{if(undo.length){stack=undo.pop();render('Last change undone.')}};
+$('strip').onclick=()=>change([],'All plates removed.');
+$('goal').oninput=guide;$('apply').onclick=()=>{if(plan)change(plan,'Target loaded on both sides.')};
+$('lb').onclick=()=>switchUnit('lb');$('kg').onclick=()=>switchUnit('kg');
+$('save').onclick=()=>{
+ sets.push({weight:total(),u:unit,s:stack.slice()});
+ $('history').hidden=false;$('history').style.display='grid';
+ $('sets').innerHTML=sets.map((x,i)=>'<button aria-label="Reload set '+(i+1)+'" data-set="'+i+'">'+(i+1)+' · '+x.weight+' '+x.u+'</button>').join('')+'<small>Tap a set to reload it.</small>';
+ $('hint').textContent='Logged set '+sets.length+' at '+total()+' '+unit+'.';
+};
+$('sets').onclick=e=>{const s=sets[e.target.dataset.set];if(s){switchUnit(s.u);$('goal').value=s.weight;change(s.s.slice(),'Reloaded set '+(Number(e.target.dataset.set)+1)+'.')}};
+rack();render();
+</script>
+</body></html>

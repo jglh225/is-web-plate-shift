@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="570" viewBox="0 0 720 570">
+<title>Barbell sleeve with a 45 lb plate and a 25 lb plate</title>
+<defs>
+ <linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#91a5bf"/><stop offset=".22" stop-color="#fff"/><stop offset=".42" stop-color="#c5d6ea"/><stop offset=".7" stop-color="#688096"/><stop offset="1" stop-color="#111929"/></linearGradient>
+ <linearGradient id="blue" x2=".5" y2="1"><stop stop-color="#4168ed"/><stop offset=".45" stop-color="#143bb8"/><stop offset=".83" stop-color="#0b2157"/><stop offset="1" stop-color="#05102d"/></linearGradient>
+ <linearGradient id="yellow" x2=".5" y2="1"><stop stop-color="#fff8a9"/><stop offset=".55" stop-color="#ffbd36"/><stop offset="1" stop-color="#a4460c"/></linearGradient>
+ <pattern id="line" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0V5" stroke="#151e31" opacity=".35"/></pattern>
+ <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle r="1.2" cx="3" cy="3" fill="#5572b0" opacity=".55"/></pattern>
+</defs>
+<path fill="url(#dots)" d="M0 0h720v570H0z"/>
+<g transform="translate(345 290) rotate(-20)">
+<rect x="-550" y="-19" width="470" height="38" fill="url(#chrome)"/>
+<rect x="-310" y="-19" width="130" height="38" fill="url(#line)"/>
+<rect x="-176" y="-64" width="60" height="128" rx="8" fill="url(#chrome)"/>
+<path d="M-82 -254a116 254 0 0 0 0 508h75v-508z" fill="url(#blue)" stroke="#091945" stroke-width="3"/>
+<ellipse cx="-7" rx="116" ry="254" fill="#214fe7" stroke="#0b1c5c" stroke-width="5"/>
+<ellipse cx="-7" rx="106" ry="232" stroke="#6a97ff" stroke-width="3" fill="url(#blue)"/>
+<ellipse cx="-7" rx="75" ry="174" fill="none" stroke="#0d2987" stroke-width="5"/>
+<text transform="translate(-5 -183) scale(.66 1)" fill="#fff" font-family="Arial" font-weight="bold" font-size="51" text-anchor="middle">45 LB</text>
+<path d="M62 -182a95 182 0 0 0 0 364h60v-364z" fill="url(#yellow)" stroke="#3a261c" stroke-width="3"/>
+<ellipse cx="122" rx="95" ry="182" fill="#ffcb4c" stroke="#251c1c" stroke-width="5"/>
+<ellipse cx="122" rx="83" ry="160" fill="#f8ad2b" stroke="#ffed9f" stroke-width="4"/>
+<ellipse cx="122" rx="53" ry="98" fill="#d58117" stroke="#794f20" stroke-width="2"/>
+<text transform="translate(120 -109) scale(.7 1)" fill="#202334" font-family="Arial" font-weight="bold" font-size="43" text-anchor="middle">25 LB</text>
+<ellipse cx="122" rx="35" ry="63" fill="#172136"/>
+<rect x="119" y="-38" width="217" height="76" fill="url(#chrome)"/>
+<ellipse cx="119" rx="22" ry="38" fill="url(#chrome)"/>
+<rect x="157" y="-38" width="168" height="76" fill="url(#line)"/>
+<ellipse cx="336" rx="21" ry="38" fill="#75839a" stroke="#ddeaf2" stroke-width="3"/>
+<ellipse cx="336" rx="14" ry="29" fill="#152039"/>
+</g></svg>
